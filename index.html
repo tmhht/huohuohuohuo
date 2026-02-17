@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>火影8强淘汰赛</title>
+<style>
+  body{
+    background:#111;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    padding:20px;
+  }
+  .title{
+    text-align:center;
+    color:#ff4444;
+    font-size:26px;
+  }
+  .controls{
+    text-align:center;
+    margin-bottom:20px;
+  }
+  button{
+    padding:8px 16px;
+    margin:0 5px;
+    background:#ff4444;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .bracket{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+  }
+  .round{
+    display:flex;
+    flex-direction:column;
+    gap:50px;
+    width:160px;
+  }
+  .item{
+    background:#222;
+    border:2px solid #777;
+    border-radius:8px;
+    height:110px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    text-align:center;
+    padding:5px;
+    cursor:pointer;
+    transition:.2s;
+    font-size:18px;
+  }
+  .win{
+    background:#ff4444;
+    color:#000;
+    border-color:#ffaa00;
+  }
+  .champion{
+    background:#ffaa00 !important;
+    color:#000 !important;
+    height:130px;
+    font-size:20px;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="title">🏆 火影8强单挑擂台赛</h1>
+<div class="controls">
+  <button onclick="undo()">↩️ 撤回上一步</button>
+  <button onclick="reset()">🔁 重置全部</button>
+</div>
+
+<div class="bracket">
+  <!-- 8强 -->
+  <div class="round">
+    <div class="item" onclick="pick(this, 'f1')" data-name="1">1</div>
+    <div class="item" onclick="pick(this, 'f1')" data-name="2">2</div>
+    <div class="item" onclick="pick(this, 'f2')" data-name="3">3</div>
+    <div class="item" onclick="pick(this, 'f2')" data-name="4">4</div>
+    <div class="item" onclick="pick(this, 'f3')" data-name="5">5</div>
+    <div class="item" onclick="pick(this, 'f3')" data-name="6">6</div>
+    <div class="item" onclick="pick(this, 'f4')" data-name="7">7</div>
+    <div class="item" onclick="pick(this, 'f4')" data-name="8">8</div>
+  </div>
+
+  <!-- 4强 -->
+  <div class="round">
+    <div class="item" id="f1" onclick="pick(this, 'j1')">4强1</div>
+    <div class="item" id="f2" onclick="pick(this, 'j1')">4强2</div>
+    <div class="item" id="f3" onclick="pick(this, 'j2')">4强3</div>
+    <div class="item" id="f4" onclick="pick(this, 'j2')">4强4</div>
+  </div>
+
+  <!-- 决赛 -->
+  <div class="round">
+    <div class="item" id="j1" onclick="pick(this, 'winner')">决赛1</div>
+    <div class="item" id="j2" onclick="pick(this, 'winner')">决赛2</div>
+  </div>
+
+  <!-- 冠军 -->
+  <div class="round">
+    <div class="item champion" id="winner">👑 冠军</div>
+  </div>
+</div>
+
+<script>
+let history = [];
+let originals = [];
+
+function save(node) {
+  history.push(node);
+  originals.push({
+    html: node.innerHTML,
+    className: node.className
+  });
+}
+
+function pick(el, targetId) {
+  const target = document.getElementById(targetId);
+  if (!target) return;
+
+  save(target);
+
+  const name = el.dataset.name || el.innerHTML;
+  target.innerHTML = name;
+  target.className = 'item win';
+}
+
+function undo() {
+  if (history.length === 0) return;
+  const node = history.pop();
+  const state = originals.pop();
+  node.innerHTML = state.html;
+  node.className = state.className;
+}
+
+function reset() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
